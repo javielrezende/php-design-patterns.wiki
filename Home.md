@@ -1,0 +1,20 @@
+## Strategy
+Responsável pela maioria dos casos onde a classe vai aumentar infinitamente com a adições de condicionais. Cria-se estratégias separadas para cada regra, uma classe para cada regra, e todas as classes possuem os mesmos métodos e implementam uma interface com os métodos. A classe que for usar a interface, recebe esta pelo contrutor e instancia a classe concreta referente a interface.
+
+## Chain of responsibility
+Mesmo caso acima, porém não consegue utilizar strategy. Nesse caso a ordem de execução de cada condicional interfere no resultado. No caso do exemplo no código, tinhamos um desconto a ser aplicado seguindo a ordem de algumas regras, como primeiro verifica se possui um valor acima de x para aplicar tal desconto. Caso nãom caísse nessa regra entraria em outra. E assim sucessivamente. Cria-se uma classe abstrata base que contém o método que calcula o desconto e também um atributo com a instância do próximo desconto a ser verificado para ser aplicado, inicializado pelo construtor. Caso nao caia na primeira regra, chamada a segunda classe que tera a segunda regra e assim sucessivamente. Até acabarem as regras ou ser aplicado o desconto.
+
+## Template method
+Nesse exemplo foi inventado dois outros impostos, onde cada um deles podiam, dependendo da regra, aplicar a taxa máxima ou mínima. A regra de cada um era diferente, mas as opções as mesmas, ou taxa mínima ou máxima. Dessa forma foi extraida para um novo método a verificação para ver se era possível aplicar a taxa máxima e também outros dois métodos que aplicavam cada taxa do imposto. Esses novos metodos ficaram em uma classe abstrata sendo metodos abstratos, e o método que pegava cada um desses resultados para calcular ficou como um método com comportamento também dentro da classe abstrata, nao sendo necessário ser sobreesctiro nas classes que o extendiam.
+
+## State
+Nesse caso foi dada a possibilidade de adicionar mais descontos para orçmentos, porém dependendo do estado do orçamento a regra dos descontos mudava, ou até mesmo impossibilitava dar descontos. Também haviam muitas condicionais para poder alterar os estados do orçamento, por exemplo, um orçamento fechado nao pode ser aberto, e assim sucessivamente. Para resolver, cada estado possivel virou uma classe. Em cada classe havia o método de calcular o desconto, e também os métodos para alterar o estado.
+
+## Command
+Foi criada uma classe que recebe os dados pelo construtor e um método que executa o comando. Após isso houve a necessidade de separar os dados para criar o comando e uma classe que efetivamente o executa, nomeado como Handler.
+
+## Observer
+Algumas coisas foram adicionadas no comando, como diparar um e-mail, salvar os dados no banco e salvar um log. Para que nao haja a necessidade de colocar cada ação manualmente no comando, foi criado um observer. Cada uma destas ações se transformaram em uma classe. Com um método que se repete em todos eles chamado executaAcao. Foi criada uma interface com esse método. Na command, adiciona-se cada ação que se deseja.
+
+## Iterator
+Quando se tem um array no php não se tem a possibilidade de tipar, ou seja, adiciona-se cada elemento no array sem a distinção do tipo, o que pode fazer com que seja adicionado um elemento de um tipo diferente quebrando na hora de iterar. Para isso cria-se uma classe que represente o array, validando o tipo antes de ser adicionado. Fora isso, para iterar em cada elemento há a necessidade de entrar no método que retorna os dados, ja que o retorno dessa classe na verdade eh uma instância da mesma, ou seja, um objeto. Para isso se implementa uma interface do php chamada IteratorAggregate que torna o objeto iterável, sendo necessário imlementar apenas um método chamado getIterator. Esse método precisa retornar um ArrayIterator. Nesse método passamos o nosso array que será retornado. Fazendo com que seja possível percorrer cada elemento do array no próprio objeto do mesmo.
